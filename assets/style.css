@@ -86,7 +86,6 @@ a.row:hover .row-go { transform: translateX(3px); color: var(--accent-color); }
     .win.home::before, .win.home .hero, .win.home .note, .win.home .sec, .win.home .socials { grid-column: 1 / -1; }
     .profile-img { width: 88px; height: 88px; }
     .hero h1 { font-size: 1.8rem; }
-    .text-content-card > p, .text-content-card > ul { max-width: 100ch; }
     .service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 }
 
