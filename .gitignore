@@ -1,0 +1,3 @@
+# Situs terbit langsung dari root repo lewat GitHub Pages, jadi berkas ini akan publik bila di-commit
+CLAUDE.md
+.claude/

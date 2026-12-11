@@ -1,0 +1,95 @@
+/* Tema "jendela editor": satu jendela kode di atas latar titik-titik, judul dan label bergaya terminal. */
+:root { --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace; --pad: 20px; --bg-color: #eef3f3; --text-main: #1c1f26; --text-muted: #5b6470; --card-bg: #ffffff; --card-border: #cfd9d9; --accent-color: #00796b; --on-accent: #ffffff; --link-color: #00695c; --tint: rgba(0,121,107,0.09); --shadow: 0 14px 32px -14px rgba(0,0,0,0.2); }
+[data-theme="dark"] { --bg-color: #1c1f26; --text-main: #ffffff; --text-muted: #aab2bd; --card-bg: #242831; --card-border: rgba(255,255,255,0.1); --accent-color: #009688; --on-accent: #0b1f1d; --link-color: #4db6ac; --tint: rgba(0,150,136,0.14); --shadow: 0 14px 32px -14px rgba(0,0,0,0.7); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Manrope', sans-serif; color: var(--text-main); background: radial-gradient(var(--card-border) 1px, transparent 1px) 0 0 / 22px 22px, var(--bg-color); display: flex; justify-content: center; min-height: 100vh; padding: 2rem 1rem; }
+button { font: inherit; }
+.container { width: 100%; max-width: 520px; display: flex; flex-direction: column; }
+
+.top-actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 1rem; }
+.top-actions .left-actions { margin-right: auto; }
+.icon-btn { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+.icon-btn:hover { background: var(--accent-color); color: var(--on-accent); }
+
+/* Jendela: bilah judul (tiga titik + nama berkas dari data-title), isi di bawahnya */
+.win { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 10px; box-shadow: var(--shadow); padding: 0 var(--pad) var(--pad); overflow: hidden; }
+.win::before { content: attr(data-title); display: block; margin: 0 calc(var(--pad) * -1) 18px; padding: 12px var(--pad) 12px 78px; font: 500 0.75rem/1 var(--mono); color: var(--text-muted); border-bottom: 1px solid var(--card-border); background: radial-gradient(circle at 20px 50%, #ff5f56 5px, transparent 5.5px), radial-gradient(circle at 40px 50%, #ffbd2e 5px, transparent 5.5px), radial-gradient(circle at 60px 50%, #27c93f 5px, transparent 5.5px), rgba(128,128,128,0.08); }
+
+.hero { display: flex; align-items: center; gap: 16px; }
+.profile-img { flex: none; width: 72px; height: 72px; border-radius: 12px; object-fit: cover; border: 1px solid var(--card-border); background: #000; }
+.hero h1 { font: 700 1.45rem/1.2 var(--mono); }
+.hero h1::after { content: "_"; color: var(--accent-color); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.prompt { font: 500 0.8rem var(--mono); color: var(--text-muted); margin-top: 4px; }
+.prompt span { color: var(--accent-color); }
+.note { font-size: 0.85rem; line-height: 1.55; color: var(--text-muted); margin-top: 16px; }
+.note::before, .sec::before { content: "// "; color: var(--accent-color); font-family: var(--mono); font-weight: 700; }
+.sec { font: 700 0.72rem var(--mono); color: var(--text-muted); margin: 22px 0 6px; }
+
+/* Baris tautan */
+.row { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-left: 2px solid transparent; border-radius: 0 8px 8px 0; color: var(--text-main); text-decoration: none; transition: background-color 0.2s, border-color 0.2s; }
+a.row:hover { background: var(--tint); border-left-color: var(--accent-color); }
+.row-icon { flex: none; width: 38px; height: 38px; border: 1px solid var(--card-border); border-radius: 8px; display: grid; place-items: center; font-size: 1rem; color: var(--accent-color); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+a.row:hover .row-icon { background: var(--accent-color); border-color: var(--accent-color); color: var(--on-accent); }
+.row-text { flex: 1; min-width: 0; }
+.row-text strong { display: block; font-size: 0.92rem; font-weight: 700; }
+.row-text span { font-size: 0.78rem; line-height: 1.4; color: var(--text-muted); }
+.row-go { font-size: 0.75rem; color: var(--text-muted); transition: transform 0.2s, color 0.2s; }
+a.row:hover .row-go { transform: translateX(3px); color: var(--accent-color); }
+
+.socials { display: flex; gap: 8px; margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--card-border); }
+.social { width: 40px; height: 40px; border: 1px solid var(--card-border); border-radius: 8px; display: grid; place-items: center; font-size: 1.1rem; color: var(--text-main); text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.social:hover { background: var(--accent-color); border-color: var(--accent-color); color: var(--on-accent); }
+
+/* Halaman isi (kelas privat, kerja sama): gaya markdown */
+.text-content-card h1 { font: 700 1.3rem/1.3 var(--mono); margin-bottom: 14px; }
+.text-content-card h2 { font: 700 1rem/1.3 var(--mono); margin: 22px 0 10px; }
+.text-content-card h1::before, .text-content-card h2::before { color: var(--accent-color); }
+.text-content-card h1::before { content: "# "; }
+.text-content-card h2::before { content: "## "; }
+.text-content-card p { font-size: 0.9rem; line-height: 1.65; margin-bottom: 12px; color: var(--text-muted); }
+.text-content-card ul { padding-left: 20px; margin-bottom: 12px; }
+.text-content-card li { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); padding: 2px 0; }
+.text-content-card li::marker { color: var(--accent-color); }
+.text-content-card a { color: var(--link-color); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+.text-content-card a:hover { opacity: 0.85; }
+
+.service-list { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.service-card { display: flex; flex-direction: column; border: 1px solid var(--card-border); border-left: 3px solid var(--accent-color); border-radius: 0 8px 8px 0; padding: 14px 16px; background-color: var(--bg-color); }
+.service-card-header h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.service-meta { font: 500 0.75rem var(--mono); color: var(--accent-color); margin-bottom: 10px; }
+.service-desc { font-size: 0.85rem; line-height: 1.55; color: var(--text-muted); margin-bottom: 10px; }
+.service-features { list-style: disc; padding-left: 18px; margin: 0 0 12px 0; }
+.service-features li { font-size: 0.82rem; padding: 2px 0; }
+.text-content-card .service-btn { display: block; text-align: center; background-color: var(--accent-color); color: var(--on-accent); padding: 10px; border-radius: 6px; text-decoration: none; font: 700 0.82rem var(--mono); transition: opacity 0.2s; margin-top: auto; }
+.text-content-card .service-btn:hover { opacity: 0.88; }
+
+.footer { margin-top: 1.5rem; text-align: center; font: 500 0.75rem var(--mono); color: var(--text-muted); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--accent-color); text-decoration: underline; text-underline-offset: 3px; }
+.soon { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; background: var(--accent-color); color: var(--on-accent); font: 700 0.65rem var(--mono); vertical-align: middle; }
+
+@media (max-width: 480px) {
+    :root { --pad: 14px; }
+    body { padding: 1rem 0.75rem; }
+    .profile-img { width: 58px; height: 58px; }
+    .hero h1 { font-size: 1.2rem; }
+}
+
+/* Laptop/desktop: lebar mengikuti web pada umumnya; baris beranda jadi dua kolom, kartu layanan tiga kolom, teks panjang tetap enak dibaca */
+@media (min-width: 900px) {
+    :root { --pad: 32px; }
+    body { padding: 2.5rem 2rem; }
+    .container { max-width: 1100px; }
+    .win.home { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; align-content: start; }
+    .win.home::before, .win.home .hero, .win.home .note, .win.home .sec, .win.home .socials { grid-column: 1 / -1; }
+    .profile-img { width: 88px; height: 88px; }
+    .hero h1 { font-size: 1.8rem; }
+    .text-content-card > p, .text-content-card > ul { max-width: 75ch; }
+    .service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+/* Fokus keyboard terlihat jelas (aksesibilitas) */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
