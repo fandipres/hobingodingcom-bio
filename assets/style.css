@@ -68,6 +68,7 @@ a.row:hover .row-go { transform: translateX(3px); color: var(--accent-color); }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
 .footer-links a { color: var(--text-muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent-color); text-decoration: underline; text-underline-offset: 3px; }
+.footer div a { color: inherit; }
 .soon { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 4px; background: var(--accent-color); color: var(--on-accent); font: 700 0.65rem var(--mono); vertical-align: middle; }
 
 @media (max-width: 480px) {
